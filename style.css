@@ -2789,17 +2789,19 @@ body.light-mode .profile-hero {
     }
 }
 
-/* ANIMASI AVATAR BERPUTAR */
-.avatar {
-  animation: avatarRotate 5s linear infinite;
-  transform-origin: center;
+/* AVATAR ROTATE ANIMATION */
+.profile-avatar {
+    animation: avatarSpin 5s linear infinite !important;
+    transform-origin: center center;
+    display: block;
 }
 
-@keyframes avatarRotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes avatarSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
