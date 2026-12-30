@@ -28,7 +28,12 @@ html {
 body {
   font-family: 'Nunito', sans-serif;
   color: var(--text);
-  background: #edf5ff;
+  background:
+    radial-gradient(circle at 10% 10%, #173e70 0, transparent 35%),
+    radial-gradient(circle at 90% 35%, #30205e 0, transparent 35%),
+    radial-gradient(circle at 50% 90%, #123d68 0, transparent 40%),
+    linear-gradient(135deg, #050b18, #0b1930 50%, #10152c);
+  background-attachment: fixed;
   overflow-x: hidden;
 }
 
@@ -1512,4 +1517,493 @@ footer {
     right: 12px !important;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
   }
+}
+
+
+/* =========================================
+   AURIER STORE - MIDNIGHT GALAXY THEME
+========================================= */
+
+/* BACKGROUND GALAXY */
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #383838 0, transparent 35%),
+    radial-gradient(circle at 90% 35%, #252525 0, transparent 35%),
+    radial-gradient(circle at 50% 90%, #444444 0, transparent 40%),
+    linear-gradient(135deg, #050505, #151515 50%, #080808);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.background-decoration {
+  background-image:
+    radial-gradient(#65baff 1px, transparent 1px),
+    radial-gradient(#a58bff 1px, transparent 1px);
+  background-size: 35px 35px, 65px 65px;
+  background-position: 0 0, 20px 20px;
+  opacity: .3;
+  animation: galaxyMove 25s linear infinite;
+}
+
+@keyframes galaxyMove {
+  from { background-position: 0 0, 20px 20px; }
+  to { background-position: 300px 300px, -200px 200px; }
+}
+
+/* HEADER */
+
+.hero {
+  background:
+    radial-gradient(circle at 80% 20%, #277bc5 0%, transparent 35%),
+    radial-gradient(circle at 15% 90%, #563a91 0%, transparent 40%),
+    linear-gradient(135deg, #030817, #102c52 55%, #153f70);
+  background-size: 150% 150%;
+  animation: headerGradient 12s ease infinite;
+  border-bottom: 1px solid #65baff55;
+  box-shadow: 0 15px 50px #02071380;
+}
+
+@keyframes headerGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero::before {
+  color: #a8d7ff45;
+  animation: starDrift 12s ease-in-out infinite;
+}
+
+@keyframes starDrift {
+  0%, 100% { transform: translate(0,0) rotate(-15deg); }
+  50% { transform: translate(-25px,15px) rotate(10deg); }
+}
+
+.brand-logo {
+  color: #8ed6ff;
+  text-shadow: 0 0 12px #38aaff, 0 0 30px #38aaff;
+}
+
+/* HEADER BUTTONS */
+
+.online-status {
+  box-shadow: 0 0 15px #54e9b522;
+  border-color: #74cfff66;
+}
+
+.online-status i {
+  animation: onlinePulse 1.5s infinite;
+}
+
+@keyframes onlinePulse {
+  0%, 100% { box-shadow: 0 0 5px #72e6ad; }
+  50% { box-shadow: 0 0 18px #72e6ad, 0 0 30px #72e6ad; }
+}
+
+/* GLOBAL GLASS CARDS */
+
+.panel,
+.notice,
+.qris-card,
+.account-card,
+.confirm {
+  border: 1px solid #8acbff45;
+  box-shadow:
+    0 10px 35px #00000025,
+    0 0 18px #2789e515;
+}
+
+/* PAYMENT NOTES */
+
+.notice {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #eaf4ff);
+}
+
+.notice::after {
+  content: "✨  💎  ✨";
+  position: absolute;
+  right: -100%;
+  bottom: 5px;
+  white-space: nowrap;
+  font-size: 17px;
+  opacity: .45;
+  pointer-events: none;
+  animation: emojiWalk 18s linear infinite;
+}
+
+@keyframes emojiWalk {
+  0% { right: -100%; }
+  100% { right: 110%; }
+}
+
+.notice-grid article {
+  position: relative;
+  transition: .35s ease;
+}
+
+.notice-grid article:hover {
+  background: #eaf4ff;
+  border-radius: 13px;
+  padding-left: 12px;
+  transform: translateX(5px);
+}
+
+.note-icon {
+  transition: .4s ease;
+}
+
+.notice-grid article:hover .note-icon {
+  transform: rotate(15deg) scale(1.12);
+  box-shadow: 0 0 18px #55aaff55;
+}
+
+/* SECTION HEADINGS */
+
+.heading-icon {
+  box-shadow: 0 0 20px #329aff25;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* QRIS PAYMENT */
+
+.qris-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #ffffff, #e9f5ff, #f7f0ff);
+  background-size: 200% 200%;
+  animation: qrisGradient 8s ease infinite;
+}
+
+@keyframes qrisGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.qris-card::after {
+  content: "💎 ✨ 💙";
+  position: absolute;
+  right: -100%;
+  bottom: 8px;
+  font-size: 20px;
+  opacity: .35;
+  pointer-events: none;
+  animation: emojiWalk 20s linear infinite;
+}
+
+.qris-image-wrapper {
+  box-shadow: 0 0 25px #1688f825;
+  border-color: #4d9ee9;
+  transition: .4s ease;
+}
+
+.qris-image-wrapper:hover {
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 0 35px #1688f855;
+}
+
+.download-qris-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.download-qris-btn::after {
+  content: "✦";
+  position: absolute;
+  top: -20px;
+  left: -30px;
+  font-size: 25px;
+  animation: buttonSparkle 3s ease-in-out infinite;
+}
+
+@keyframes buttonSparkle {
+  0% { left: -30px; top: -20px; opacity: 0; }
+  50% { opacity: 1; }
+  100% { left: 110%; top: 50px; opacity: 0; }
+}
+
+/* E-WALLET AND BANK */
+
+.account-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff, #eff7ff);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.account-card::after {
+  content: "✨";
+  position: absolute;
+  top: 8px;
+  right: -30px;
+  font-size: 17px;
+  opacity: 0;
+  pointer-events: none;
+  animation: cardSparkle 5s ease-in-out infinite;
+}
+
+.account-card:nth-child(2n)::after {
+  animation-delay: 1s;
+}
+
+.account-card:nth-child(3n)::after {
+  animation-delay: 2s;
+}
+
+@keyframes cardSparkle {
+  0%, 100% {
+    right: -30px;
+    opacity: 0;
+    transform: rotate(0);
+  }
+  40% {
+    opacity: .8;
+  }
+  70% {
+    right: 15px;
+    opacity: .5;
+    transform: rotate(35deg);
+  }
+}
+
+.account-card:hover {
+  transform: translateY(-7px) scale(1.015);
+  border-color: #4ba4f4;
+  box-shadow:
+    0 15px 35px #1688f830,
+    0 0 15px #1688f825;
+}
+
+.account-logo img {
+  transition: transform .4s ease;
+}
+
+.account-card:hover .account-logo img {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.copy-button {
+  transition: .3s ease;
+}
+
+.copy-button:hover {
+  box-shadow: 0 0 18px #1688f855;
+  transform: scale(1.06);
+}
+
+/* CONFIRM TRANSFER */
+
+.confirm {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, #d8ecff, transparent 45%),
+    linear-gradient(145deg, #ffffff, #e9f3ff);
+  border: 1px solid #70b7f555;
+}
+
+.confirm::after {
+  content: "💙 ✨ 💎 ✨";
+  position: absolute;
+  right: -100%;
+  bottom: 8px;
+  white-space: nowrap;
+  font-size: 20px;
+  opacity: .4;
+  pointer-events: none;
+  animation: emojiWalk 16s linear infinite;
+}
+
+.mail-icon {
+  box-shadow: 0 0 20px #1688f833;
+  animation: mailFloat 3s ease-in-out infinite;
+}
+
+@keyframes mailFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+.submit-button {
+  background: linear-gradient(110deg, #071d3c, #1765ad, #643eaa);
+  background-size: 200% 200%;
+  animation: submitGradient 5s ease infinite;
+  box-shadow: 0 8px 25px #1765ad44;
+}
+
+@keyframes submitGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* FOOTER */
+
+footer {
+  color: #b5d5f4;
+}
+
+.footer-brand {
+  color: #83caff;
+  text-shadow: 0 0 12px #299aff88;
+}
+
+/* FLOATING SPARKLE */
+
+.sparkle {
+  color: #80c9ff;
+  filter: drop-shadow(0 0 6px #62baff);
+}
+
+/* RESPONSIVE ANIMATION */
+
+@media (max-width: 600px) {
+  .notice::after {
+    font-size: 14px;
+  }
+
+  .qris-card::after,
+  .confirm::after {
+    font-size: 16px;
+  }
+
+  .account-card:hover {
+    transform: none;
+  }
+
+  .hero {
+    background-attachment: scroll;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .background-decoration,
+  .hero,
+  .hero::before,
+  .online-status i,
+  .notice::after,
+  .qris-card,
+  .qris-card::after,
+  .account-card::after,
+  .confirm::after,
+  .heading-icon,
+  .mail-icon,
+  .submit-button {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   RESPONSIVE HERO SECTION
+===================================== */
+
+/* TABLET */
+@media (max-width: 992px) {
+  .hero {
+    border-radius: 0 0 30px 30px;
+  }
+
+  .hero::before {
+    font-size: 25px;
+    letter-spacing: 10px;
+  }
+
+  .hero::after {
+    font-size: 50px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .hero {
+    width: 100%;
+    min-height: auto;
+    overflow: hidden;
+    border-radius: 0 0 25px 25px;
+  }
+
+  .hero::before {
+    right: -5%;
+    top: 80px;
+    font-size: 22px;
+    letter-spacing: 8px;
+  }
+
+  .hero::after {
+    right: 10%;
+    top: 45%;
+    font-size: 40px;
+  }
+
+  .navbar {
+    min-height: 70px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* AREA KONTEN HERO */
+  .hero .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.15;
+    word-wrap: break-word;
+  }
+
+  .hero p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero button,
+  .hero .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  /* ILUSTRASI */
+  .hero img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* HILANGKAN POTENSI OVERFLOW */
+  .hero * {
+    max-width: 100%;
+  }
+}
+
+/* HP KECIL */
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .navbar {
+    padding: 10px 15px;
+  }
+
 }
