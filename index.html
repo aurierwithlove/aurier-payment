@@ -46,6 +46,7 @@
                 id="musicToggle"
                 type="button"
                 title="Putar musik"
+                aria-label="Putar musik"
             >
                 ♫
             </button>
@@ -56,6 +57,7 @@
                 id="themeToggle"
                 type="button"
                 title="Ganti tema"
+                aria-label="Ganti tema"
             >
                 ☾
             </button>
@@ -63,13 +65,13 @@
         </div>
 
         <!-- BACKGROUND MUSIC -->
-          <audio
-              id="backgroundMusic"
-              src="./assets/exile.mp3"
-              autoplay
-              loop
-              preload="auto">
-          </audio>
+        <audio
+            id="backgroundMusic"
+            src="./assets/exile.mp3"
+            autoplay
+            loop
+            preload="auto">
+        </audio>
 
         <div class="profile-hero-bottom">
 
@@ -174,7 +176,6 @@
                         Easy, fast & convenient payment
                     </div>
 
-                    <!-- QRIS INFORMATION -->
                     <div class="qris-instructions">
 
                         <div class="qris-note">
@@ -253,7 +254,6 @@
 
             </div>
 
-            <!-- PAYMENT CARDS GENERATED FROM SCRIPT.JS -->
             <div class="account-grid" id="accountList"></div>
 
             <p class="helper">
@@ -331,7 +331,7 @@
                     <span>✧ WHATSAPP MESSAGE PREVIEW</span>
 
                     <p id="previewText">
-                        Isi formulir untuk membuat pesan konfirmasi.
+                        Isi form untuk membuat pesan konfirmasi.
                     </p>
 
                 </div>
@@ -383,7 +383,7 @@
     </div>
 
 
-    <!-- SCRIPT UTAMA: HANYA DIPANGGIL SATU KALI -->
+    <!-- SCRIPT UTAMA -->
     <script src="script.js"></script>
 
 
@@ -412,7 +412,6 @@
 
         });
     </script>
-    
 
 </body>
 </html>
