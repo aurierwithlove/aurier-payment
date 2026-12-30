@@ -132,8 +132,7 @@ button {
   gap: 10px;
 }
 
-.online-status,
-.music-button {
+.online-status {
   padding: 9px 14px;
   border: 1px solid #ffffff40;
   border-radius: 30px;
@@ -153,23 +152,6 @@ button {
   background: #72e6ad;
   border-radius: 50%;
   box-shadow: 0 0 10px #72e6ad;
-}
-
-.music-button {
-  cursor: pointer;
-  transition: .25s;
-}
-
-.music-button:hover,
-.music-button.playing {
-  background: #8ecbff40;
-  box-shadow: 0 0 18px #8ecbff55;
-  transform: translateY(-2px);
-}
-
-#musicIcon {
-  font-size: 16px;
-  margin-right: 5px;
 }
 
 /* HERO */
@@ -736,7 +718,7 @@ button {
   box-shadow: 0 12px 30px #398bd025;
 }
 
-/* LOGO PAYMENT - FIXED */
+/* LOGO PAYMENT */
 
 .account-logo {
   width: 78px;
@@ -1075,14 +1057,12 @@ footer {
 }
 
 .primary-button,
-.submit-button,
-.music-button {
+.submit-button {
   transition: .3s ease;
 }
 
 .primary-button:hover,
-.submit-button:hover,
-.music-button:hover {
+.submit-button:hover {
   transform: translateY(-3px);
   filter: brightness(1.1);
 }
@@ -1140,6 +1120,20 @@ footer {
 
   .hero {
     border-radius: 0 0 28px 28px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    top: 115px;
+    right: 3%;
+    font-size: 25px;
+    letter-spacing: 10px;
+  }
+
+  .hero::after {
+    top: 105px;
+    right: 12%;
+    font-size: 55px;
   }
 
   .navbar {
@@ -1169,11 +1163,6 @@ footer {
     font-size: 8px;
   }
 
-  .music-button {
-    padding: 8px;
-    font-size: 8px;
-  }
-
   .hero-content {
     min-height: auto;
     padding: 35px 0 45px;
@@ -1181,6 +1170,8 @@ footer {
 
   .hero-text {
     max-width: 100%;
+    position: relative;
+    z-index: 3;
   }
 
   .hero h1 {
@@ -1192,15 +1183,19 @@ footer {
     font-size: 12px;
   }
 
+  /* FIX ANIME AGAR TIDAK TERPOTONG */
+
   .hero-visual {
     position: absolute;
-    right: -55px;
-    bottom: -30px;
+    right: -38px;
+    bottom: 0;
     width: 160px;
     height: 175px;
+    margin-right: 0;
     transform: scale(.65);
     transform-origin: bottom right;
     opacity: .9;
+    z-index: 1;
   }
 
   .hero-labels {
@@ -1285,7 +1280,6 @@ footer {
     flex-wrap: nowrap;
   }
 
-  /* LOGO MOBILE - TIDAK TERPOTONG */
   .account-logo {
     width: 65px;
     height: 65px;
@@ -1397,83 +1391,125 @@ footer {
   }
 }
 
-/* MUSIC BUTTON */
+/* MUSIC ON / OFF BUTTON */
+
 .music-button {
-    position: fixed !important;
-    bottom: 22px !important;
-    right: 22px !important;
-    z-index: 99999 !important;
+  position: fixed !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  right: 20px !important;
+  left: auto !important;
+  top: auto !important;
 
-    width: auto !important;
-    height: 42px !important;
-    min-width: unset !important;
-    max-width: unset !important;
+  z-index: 99999 !important;
 
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
+  width: auto !important;
+  height: 42px !important;
+  min-width: 0 !important;
+  max-width: none !important;
 
-    padding: 0 14px !important;
-    margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
 
-    background: #ffffff !important;
-    border: 1px solid #d5eaff !important;
-    border-radius: 30px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
 
-    box-shadow: none !important;
-    outline: none !important;
-    text-shadow: none !important;
+  color: #102b50 !important;
+  background: #ffffff !important;
 
-    color: #102b50 !important;
-    font-family: 'Nunito', sans-serif !important;
-    font-size: 11px !important;
-    font-weight: 900 !important;
+  border: 1px solid #d5eaff !important;
+  border-radius: 30px !important;
 
-    appearance: none !important;
-    -webkit-appearance: none !important;
+  box-shadow: 0 3px 12px rgba(16,43,80,.08) !important;
+  outline: none !important;
+  text-shadow: none !important;
+
+  font-family: 'Nunito', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: .5px !important;
+
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease !important;
 }
 
 .music-button::before,
 .music-button::after {
-    display: none !important;
-    content: none !important;
+  display: none !important;
+  content: none !important;
 }
 
+.music-button:hover,
+.music-button:active,
+.music-button:focus {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: 0 3px 12px rgba(16,43,80,.08) !important;
+  outline: none !important;
+}
+
+.music-button.playing {
+  background: #ffffff !important;
+}
+
+/* MUSIC SWITCH */
+
 .music-switch {
-    position: relative;
-    display: inline-block;
-    width: 34px;
-    height: 19px;
-    flex-shrink: 0;
-    border-radius: 20px;
-    background: #cbd5e1;
-    transition: 0.3s;
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: #cbd5e1;
+  transition: background .3s ease;
 }
 
 .music-switch::before {
-    content: "";
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    top: 2px;
-    left: 2px;
-    border-radius: 50%;
-    background: white;
-    transition: 0.3s;
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  transition: transform .3s ease;
 }
 
 .music-switch.active {
-    background: #1765ad;
+  background: #1765ad;
 }
 
 .music-switch.active::before {
-    transform: translateX(15px);
+  transform: translateX(15px);
 }
 
+/* MUSIC BUTTON MOBILE */
+
 @media (max-width: 600px) {
-    .music-button {
-        bottom: 15px !important;
-        right: 15px !important;
-    }
+  .music-button {
+    bottom: calc(15px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 15px !important;
+    height: 42px !important;
+    padding: 0 13px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .music-button {
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
