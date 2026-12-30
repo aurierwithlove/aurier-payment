@@ -1,481 +1,418 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- REFRESH KEMBALI KE ATAS -->
-  <script>
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
+    <meta name="theme-color" content="#102b50">
+    <meta name="description" content="Payment Center AURIER STORE - Fast, Trusted, Affordable.">
 
-    window.addEventListener("pageshow", function () {
-      window.scrollTo(0, 0);
-    });
-  </script>
+    <title>Payment Center | AURIER STORE</title>
 
-  <meta name="theme-color" content="#102b50">
-  <meta name="description" content="Payment Center AURIER STORE - Fast, Trusted, Affordable.">
-  <title>Payment Center | AURIER STORE</title>
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 
-  <link rel="stylesheet" href="style.css">
+    <!-- RESET SCROLL -->
+    <script>
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+
+        window.addEventListener("pageshow", function () {
+            window.scrollTo(0, 0);
+        });
+    </script>
 </head>
 
 <body>
 
-  <div class="background-decoration"></div>
-  <div class="floating-stars" id="floatingStars"></div>
+    <div class="background-decoration"></div>
+    <div class="floating-stars" id="floatingStars"></div>
 
-  <!-- HEADER -->
-  <header class="hero">
-    <nav class="navbar wrap">
+    <!-- HEADER PROFILE -->
+    <header class="profile-hero">
 
-      <a href="#" class="brand">
-        <span class="brand-logo">✦</span>
-        <span>
-          AURIERSTORE
-          <small>FAST • TRUSTED • AFFORDABLE</small>
-        </span>
-      </a>
+        <div class="profile-hero-top-actions">
 
-      <div class="nav-actions">
-        <span class="online-status">
-          <i></i> ONLINE
-        </span>
+            <!-- MUSIC BUTTON -->
+            <button
+                class="profile-icon-button"
+                id="musicToggle"
+                type="button"
+                title="Putar musik"
+            >
+                ♫
+            </button>
 
-        <button class="music-button" id="musicToggle" type="button">
-          <span id="musicIcon">♫</span>
-          <span id="musicLabel">PLAY MUSIC</span>
-        </button>
-      </div>
+            <!-- THEME BUTTON -->
+            <button
+                class="profile-icon-button"
+                id="themeToggle"
+                type="button"
+                title="Ganti tema"
+            >
+                ☾
+            </button>
 
-    </nav>
-
-    <section class="hero-content wrap">
-
-      <div class="hero-text">
-        <span class="eyebrow">✧ WELCOME TO AURIERSTORE ✧</span>
-
-        <h1>
-          Payment made
-          <span>simple & secure.</span>
-        </h1>
-
-        <p>
-          Selamat datang di payment center AURIERSTORE.
-          Silakan pilih metode pembayaran yang tersedia
-          dan selesaikan transaksi dengan mudah.
-        </p>
-
-        <a href="#payment" class="primary-button">
-          Lihat metode pembayaran
-          <span>↓</span>
-        </a>
-
-        <div class="hero-labels">
-          <span>♡ Fast Process</span>
-          <span>✧ Trusted Payment</span>
-        </div>
-      </div>
-
-      <!-- ANIME CHARACTER DECORATION -->
-      <div class="hero-visual">
-
-        <div class="visual-circle"></div>
-
-        <div class="character-card">
-          <div class="character-sparkle sparkle-one">✦</div>
-          <div class="character-sparkle sparkle-two">♡</div>
-
-          <div class="character">🐱</div>
-
-          <div class="character-caption">
-            <strong>Hello, Senpai!</strong>
-            <small>Welcome to our store ♡</small>
-          </div>
         </div>
 
-        <div class="floating-bubble bubble-one">✧</div>
-        <div class="floating-bubble bubble-two">♡</div>
-        <div class="floating-bubble bubble-three">★</div>
+        <!-- BACKGROUND MUSIC -->
+          <audio
+              id="backgroundMusic"
+              src="./assets/exile.mp3"
+              autoplay
+              loop
+              preload="auto">
+          </audio>
 
-      </div>
+        <div class="profile-hero-bottom">
 
-    </section>
-  </header>
+            <div class="profile-identity">
 
+                <img
+                    class="profile-avatar"
+                    src="assets/avatar.jpg"
+                    alt="Foto profil AURIER STORE"
+                >
 
-  <main class="wrap main-content">
+                <div class="profile-name-wrap">
+                    <h1>AURIER STORE</h1>
+                    <p>@aurierstore</p>
+                </div>
 
-    <!-- PAYMENT NOTES -->
-    <section class="notice panel">
-
-      <div class="section-heading">
-        <div class="heading-icon">ⓘ</div>
-
-        <div>
-          <span class="kicker">IMPORTANT INFORMATION</span>
-          <h2>Payment Notes</h2>
-        </div>
-      </div>
-
-      <div class="notice-grid">
-
-        <article>
-          <span class="note-icon">♡</span>
-          <p>Gunakan metode pembayaran yang tersedia di bawah.</p>
-        </article>
-
-        <article>
-          <span class="note-icon">✓</span>
-          <p>Pastikan nomor dan nama tujuan sudah benar.</p>
-        </article>
-
-        <article>
-          <span class="note-icon">▤</span>
-          <p>Sertakan bukti transfer secara lengkap dan jelas.</p>
-        </article>
-
-        <article>
-          <span class="note-icon">!</span>
-          <p>Transfer sesuai nominal pesanan yang diberikan admin.</p>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- QRIS PAYMENT -->
-    <section class="payment-section" id="payment">
-
-      <div class="section-heading">
-        <div class="heading-icon">▦</div>
-
-        <div>
-          <span class="kicker">SCAN & PAY</span>
-          <h2>QRIS Payment</h2>
-        </div>
-      </div>
-
-      <div class="qris-card panel">
-
-        <div class="qris-information">
-
-          <span class="pill">✦ ALL PAYMENT</span>
-
-          <h3>One QR, many ways to pay.</h3>
-
-          <p>
-            Scan QRIS menggunakan aplikasi pembayaran
-            yang mendukung QRIS. Pastikan nominal transaksi
-            sudah benar sebelum melakukan pembayaran.
-          </p>
-
-          <div class="secure-label">
-            <span>✓</span>
-            Easy, fast & convenient payment
-          </div>
-
-          <!-- QRIS INFORMATION -->
-          <div class="qris-instructions">
-
-            <div class="qris-note">
-              <strong>ⓘ Batas Transaksi QRIS</strong>
-
-              <p>
-                Transfer QRIS maksimal
-                <b>Rp499.000</b> per transaksi.
-                Jika nominal lebih besar, silakan
-                lakukan transfer 2x atau lebih.
-              </p>
             </div>
 
-            <div class="qris-save">
-              <span>♡</span>
+            <a class="profile-follow-button" href="#payment">
+                <span aria-hidden="true">＋</span>
+                Lihat pembayaran
+            </a>
 
-              <p>
-                Tekan tombol download QRIS untuk menyimpan.
-                Setelah itu buka aplikasi pembayaran
-                dan scan QRIS dari galeri.
-              </p>
+        </div>
+
+    </header>
+
+
+    <main class="wrap main-content">
+
+        <!-- PAYMENT NOTES -->
+        <section class="notice panel">
+
+            <div class="section-heading">
+
+                <div class="heading-icon">ⓘ</div>
+
+                <div>
+                    <span class="kicker">IMPORTANT INFORMATION</span>
+                    <h2>Payment Notes</h2>
+                </div>
+
             </div>
 
-          </div>
+            <div class="notice-grid">
 
-        </div>
+                <article>
+                    <span class="note-icon">♡</span>
+                    <p>Gunakan metode pembayaran yang tersedia di bawah.</p>
+                </article>
 
+                <article>
+                    <span class="note-icon">✓</span>
+                    <p>Pastikan nomor dan nama tujuan sudah benar.</p>
+                </article>
 
-        <!-- QRIS IMAGE -->
-      <div class="qris-column">
+                <article>
+                    <span class="note-icon">▤</span>
+                    <p>Sertakan bukti transfer secara lengkap dan jelas.</p>
+                </article>
 
-          <div class="qris-image-wrapper">
-              <img id="qrisImage" src="assets/qris.png" alt="QRIS AURIER STORE">
+                <article>
+                    <span class="note-icon">!</span>
+                    <p>Transfer sesuai nominal pesanan yang diberikan admin.</p>
+                </article>
 
-              <div class="qris-placeholder" id="qrisPlaceholder">
-                  QRIS belum tersedia
-              </div>
-          </div>
+            </div>
 
-          <a href="assets/qris.png"
-            download="QRIS-AURIER-STORE.png"
-            class="download-qris-btn">
-              Download QRIS
-          </a>
+        </section>
 
-      </div>
 
+        <!-- QRIS PAYMENT -->
+        <section class="payment-section" id="payment">
 
-      </div>
-    </section>
+            <div class="section-heading">
 
+                <div class="heading-icon">▦</div>
 
-    <!-- E-WALLET AND BANK -->
-    <section class="payment-section">
+                <div>
+                    <span class="kicker">SCAN & PAY</span>
+                    <h2>QRIS Payment</h2>
+                </div>
 
-      <div class="section-heading">
+            </div>
 
-        <div class="heading-icon">◉</div>
+            <div class="qris-card panel">
 
-        <div>
-          <span class="kicker">TRANSFER PAYMENT</span>
-          <h2>E-Wallet & Bank</h2>
-        </div>
+                <div class="qris-information">
 
-      </div>
+                    <span class="pill">✦ ALL PAYMENT</span>
 
-      <!-- Payment cards generated from script.js -->
-      <div class="account-grid" id="accountList"></div>
+                    <h3>One QR, many ways to pay.</h3>
 
-      <p class="helper">
-        ✧ Klik tombol salin untuk menyalin nomor pembayaran.
-      </p>
+                    <p>
+                        Scan QRIS menggunakan aplikasi pembayaran
+                        yang mendukung QRIS. Pastikan nominal transaksi
+                        sudah benar sebelum melakukan pembayaran.
+                    </p>
 
-    </section>
+                    <div class="secure-label">
+                        <span>✓</span>
+                        Easy, fast & convenient payment
+                    </div>
 
+                    <!-- QRIS INFORMATION -->
+                    <div class="qris-instructions">
 
-    <!-- CONFIRM PAYMENT -->
-    <section class="confirm panel" id="confirmation">
+                        <div class="qris-note">
 
-      <div class="confirm-heading">
+                            <strong>ⓘ Batas Transaksi QRIS</strong>
 
-        <div class="mail-icon">✉</div>
+                            <p>
+                                Transfer QRIS maksimal
+                                <b>Rp499.000</b> per transaksi.
+                                Jika nominal lebih besar, silakan
+                                lakukan transfer 2x atau lebih.
+                            </p>
 
-        <div>
-          <span class="kicker">ORDER CONFIRMATION</span>
-          <h2>Sudah transfer?</h2>
-          <p>LET'S CONFIRM YOUR PAYMENT ♡</p>
-        </div>
+                        </div>
 
-      </div>
+                        <div class="qris-save">
 
+                            <span>♡</span>
 
-      <form id="confirmForm">
+                            <p>
+                                Tekan tombol download QRIS untuk menyimpan.
+                                Setelah itu buka aplikasi pembayaran
+                                dan scan QRIS dari galeri.
+                            </p>
 
-        <label for="sender">
-          Nama pengirim
-        </label>
+                        </div>
 
-        <input
-          id="sender"
-          type="text"
-          placeholder="Nama sesuai rekening / e-wallet"
-          required
-        >
+                    </div>
 
+                </div>
 
-        <label for="method">
-          Metode pembayaran
-        </label>
 
-        <select id="method" required>
-          <option value="">Pilih metode pembayaran</option>
-        </select>
+                <!-- QRIS IMAGE -->
+                <div class="qris-column">
 
+                    <div class="qris-image-wrapper">
 
-        <label for="amount">
-          Nominal transfer (Rp)
-        </label>
+                        <img
+                            id="qrisImage"
+                            src="assets/qris.png"
+                            alt="QRIS AURIER STORE"
+                        >
 
-        <input
-          id="amount"
-          type="number"
-          min="1"
-          placeholder="Contoh: 50000"
-          required
-        >
+                        <div class="qris-placeholder" id="qrisPlaceholder">
+                            QRIS belum tersedia
+                        </div>
 
+                    </div>
 
-        <label for="order">
-          Detail pesanan <span>(opsional)</span>
-        </label>
+                    <a
+                        href="assets/qris.png"
+                        download="QRIS-AURIER-STORE.png"
+                        class="download-qris-btn"
+                    >
+                        Download QRIS
+                    </a>
 
-        <textarea
-          id="order"
-          rows="3"
-          placeholder="Contoh: 100 Diamond MLBB"
-        ></textarea>
+                </div>
 
+            </div>
 
-        <div class="message-preview">
+        </section>
 
-          <span>✧ WHATSAPP MESSAGE PREVIEW</span>
 
-          <p id="previewText">
-            Isi formulir untuk membuat pesan konfirmasi.
-          </p>
+        <!-- E-WALLET AND BANK -->
+        <section class="payment-section">
 
-        </div>
+            <div class="section-heading">
 
+                <div class="heading-icon">◉</div>
 
-        <button type="submit" class="submit-button">
-          Kirim konfirmasi WhatsApp
-          <span>↗</span>
-        </button>
+                <div>
+                    <span class="kicker">TRANSFER PAYMENT</span>
+                    <h2>E-Wallet & Bank</h2>
+                </div>
 
+            </div>
 
-        <small class="form-hint">
-          Jangan lupa lampirkan bukti transfer setelah WhatsApp terbuka.
-        </small>
+            <!-- PAYMENT CARDS GENERATED FROM SCRIPT.JS -->
+            <div class="account-grid" id="accountList"></div>
 
-      </form>
+            <p class="helper">
+                ✧ Klik tombol salin untuk menyalin nomor pembayaran.
+            </p>
 
-    </section>
+        </section>
 
 
-    <!-- FOOTER -->
-    <footer>
+        <!-- CONFIRM PAYMENT -->
+        <section class="confirm panel" id="confirmation">
 
-      <div class="footer-decoration">
-        ✧ ♡ ✦ ♡ ✧
-      </div>
+            <div class="confirm-heading">
 
-      <a href="#" class="footer-brand">
-        ✦ AURIER STORE ✦
-      </a>
+                <div class="mail-icon">✉</div>
 
-      <p>
-        Thank you for trusting our store!
-      </p>
+                <div>
+                    <span class="kicker">ORDER CONFIRMATION</span>
+                    <h2>Sudah transfer?</h2>
+                    <p>LET'S CONFIRM YOUR PAYMENT ♡</p>
+                </div>
 
-      <small>
-        © <span id="year"></span>
-        AURIER STORE. All rights reserved.
-      </small>
+            </div>
 
-    </footer>
 
-  </main>
+            <form id="confirmForm">
 
+                <label for="sender">
+                    Nama pengirim
+                </label>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast">
-    Berhasil disalin! ♡
-  </div>
+                <input
+                    id="sender"
+                    type="text"
+                    placeholder="Nama sesuai rekening / e-wallet"
+                    required
+                >
 
 
-  <!-- JAVASCRIPT -->
-  <script src="script.js"></script>
+                <label for="method">
+                    Metode pembayaran
+                </label>
 
-  <!-- JAVASCRIPT -->
-<script src="script.js"></script>
+                <select id="method" required>
+                    <option value="">Pilih metode pembayaran</option>
+                </select>
 
-<!-- SCROLL ANIMATION -->
-<script>
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
 
-document.querySelectorAll(
-    '.notice, .payment-section, .confirm, footer'
-).forEach(element => {
-    element.classList.add('reveal-animation');
-    revealObserver.observe(element);
-});
-</script>
+                <label for="amount">
+                    Nominal transfer (Rp)
+                </label>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="backgroundMusic" loop preload="auto">
-    <source src="assets/exile.mp3" type="audio/mpeg">
-</audio>
+                <input
+                    id="amount"
+                    type="number"
+                    min="1"
+                    placeholder="Contoh: 50000"
+                    required
+                >
 
-<!-- MUSIC BUTTON -->
-<button id="musicButton" class="music-button" type="button">
-    <span id="musicText">MUSIC OFF</span>
-    <span class="music-switch" id="musicSwitch"></span>
-</button>
 
-<script>
-const music = document.getElementById("backgroundMusic");
-const button = document.getElementById("musicButton");
-const text = document.getElementById("musicText");
-const toggle = document.getElementById("musicSwitch");
+                <label for="order">
+                    Detail pesanan <span>(opsional)</span>
+                </label>
 
-music.volume = 0.4;
+                <textarea
+                    id="order"
+                    rows="3"
+                    placeholder="Contoh: 100 Diamond MLBB"
+                ></textarea>
 
-function updateMusicButton() {
-    const playing = !music.paused;
 
-    text.textContent = playing ? "MUSIC ON" : "MUSIC OFF";
-    toggle.classList.toggle("active", playing);
-}
+                <div class="message-preview">
 
-async function startMusic() {
-    try {
-        await music.play();
-        updateMusicButton();
-    } catch (error) {
-        updateMusicButton();
-    }
-}
+                    <span>✧ WHATSAPP MESSAGE PREVIEW</span>
 
-// Coba putar saat website dibuka
-window.addEventListener("load", startMusic);
+                    <p id="previewText">
+                        Isi formulir untuk membuat pesan konfirmasi.
+                    </p>
 
-// Jika autoplay diblokir, mulai saat pengunjung
-// pertama kali berinteraksi dengan website
-document.addEventListener("pointerdown", function (event) {
-    if (event.target.closest("#musicButton")) return;
+                </div>
 
-    if (music.paused) {
-        startMusic();
-    }
-}, { once: true });
 
-// Tombol ON/OFF
-button.addEventListener("click", async function () {
-    if (music.paused) {
-        await startMusic();
-    } else {
-        music.pause();
-        updateMusicButton();
-    }
-});
+                <button type="submit" class="submit-button">
+                    Kirim konfirmasi WhatsApp
+                    <span>↗</span>
+                </button>
 
-music.addEventListener("play", updateMusicButton);
-music.addEventListener("pause", updateMusicButton);
-</script>
 
-<script>
-window.addEventListener("beforeunload", function () {
-    if ("scrollRestoration" in history) {
-        history.scrollRestoration = "manual";
-    }
-});
+                <small class="form-hint">
+                    Jangan lupa lampirkan bukti transfer setelah WhatsApp terbuka.
+                </small>
 
-window.addEventListener("load", function () {
-    window.scrollTo(0, 0);
-});
-</script>
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <div class="footer-decoration">
+                ✧ ♡ ✦ ♡ ✧
+            </div>
+
+            <a href="#" class="footer-brand">
+                ✦ AURIER STORE ✦
+            </a>
+
+            <p>
+                Thank you for trusting our store!
+            </p>
+
+            <small>
+                © <span id="year"></span>
+                AURIER STORE. All rights reserved.
+            </small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        Berhasil disalin! ♡
+    </div>
+
+
+    <!-- SCRIPT UTAMA: HANYA DIPANGGIL SATU KALI -->
+    <script src="script.js"></script>
+
+
+    <!-- SCROLL ANIMATION -->
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    revealObserver.unobserve(entry.target);
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+
+        document.querySelectorAll(
+            ".notice, .payment-section, .confirm, footer"
+        ).forEach(element => {
+
+            element.classList.add("reveal-animation");
+            revealObserver.observe(element);
+
+        });
+    </script>
+    
 
 </body>
 </html>
