@@ -2789,19 +2789,3 @@ body.light-mode .profile-hero {
     }
 }
 
-/* AVATAR ROTATE ANIMATION */
-.profile-avatar {
-    animation: avatarSpin 5s linear infinite !important;
-    transform-origin: center center;
-    display: block;
-}
-
-@keyframes avatarSpin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
