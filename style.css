@@ -2789,37 +2789,4 @@ body.light-mode .profile-hero {
     }
 }
 
-/* =================================
-   ANIMATED HEADER BACKGROUND
-================================= */
 
-.profile-hero {
-    background: linear-gradient(
-        -45deg,
-        #102b50,
-        #1765ad,
-        #294b85,
-        #102b50,
-        #315a91
-    );
-
-    background-size: 400% 400%;
-    animation: headerGradient 12s ease infinite;
-
-    position: relative;
-    overflow: hidden;
-}
-
-@keyframes headerGradient {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
