@@ -392,5 +392,67 @@ document.querySelectorAll(
 });
 </script>
 
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="assets/exile.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicButton" class="music-button" type="button">
+    <span id="musicText">MUSIC OFF</span>
+    <span class="music-switch" id="musicSwitch"></span>
+</button>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const button = document.getElementById("musicButton");
+const text = document.getElementById("musicText");
+const toggle = document.getElementById("musicSwitch");
+
+music.volume = 0.4;
+
+function updateMusicButton() {
+    const playing = !music.paused;
+
+    text.textContent = playing ? "MUSIC ON" : "MUSIC OFF";
+    toggle.classList.toggle("active", playing);
+}
+
+async function startMusic() {
+    try {
+        await music.play();
+        updateMusicButton();
+    } catch (error) {
+        updateMusicButton();
+    }
+}
+
+// Coba putar saat website dibuka
+window.addEventListener("load", startMusic);
+
+// Jika autoplay diblokir, mulai saat pengunjung
+// pertama kali berinteraksi dengan website
+document.addEventListener("pointerdown", function (event) {
+    if (event.target.closest("#musicButton")) return;
+
+    if (music.paused) {
+        startMusic();
+    }
+}, { once: true });
+
+// Tombol ON/OFF
+button.addEventListener("click", async function () {
+    if (music.paused) {
+        await startMusic();
+    } else {
+        music.pause();
+        updateMusicButton();
+    }
+});
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+</script>
+
 </body>
 </html>
