@@ -2299,3 +2299,492 @@ footer {
     text-align: center;
   }
 }
+
+
+
+/* =========================================
+   AURIER STORE - PROFILE HEADER
+   Gaya banner mengikuti referensi pengguna
+========================================= */
+
+.profile-hero {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background:
+    linear-gradient(to top, rgba(16, 5, 17, .94) 0%, rgba(16, 5, 17, .56) 27%, rgba(16, 5, 17, .08) 66%),
+    url("assets/header-bg.jpg") center 38% / cover no-repeat,
+    linear-gradient(135deg, #5b4967, #b77f9e 55%, #34465f);
+  border-radius: 0;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+}
+
+.profile-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 145px;
+  z-index: -1;
+  background-color: rgba(22, 8, 22, .91);
+  background-image:
+    radial-gradient(circle, rgba(255, 115, 170, .7) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 205, 224, .45) 1px, transparent 1.5px);
+  background-size: 19px 19px, 31px 31px;
+  background-position: 0 0, 9px 11px;
+  border-top: 1px solid rgba(255, 190, 215, .25);
+}
+
+.profile-hero-top-actions {
+  position: absolute;
+  top: 18px;
+  right: clamp(18px, 4vw, 42px);
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+}
+
+.profile-icon-button {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(83, 28, 57, .72);
+  border: 5px solid #ff789f;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 rgba(255, 255, 255, .9), 0 8px 22px rgba(0, 0, 0, .28);
+  font-size: 27px;
+  font-weight: 900;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.profile-icon-button:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: rgba(125, 42, 78, .88);
+}
+
+.profile-sun {
+  cursor: default;
+  color: #ffe1a5;
+}
+
+.profile-hero-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  min-height: 145px;
+  padding: 20px clamp(22px, 4vw, 48px) 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: flex-end;
+  gap: 17px;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 118px;
+  height: 118px;
+  flex: 0 0 118px;
+  object-fit: cover;
+  object-position: center;
+  border: 6px solid #ff739b;
+  outline: 4px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  background: #f4c5d5;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .35);
+}
+
+.profile-name-wrap {
+  padding-bottom: 7px;
+  min-width: 0;
+}
+
+.profile-name-wrap h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, .55);
+}
+
+.profile-name-wrap p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, .88);
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
+}
+
+.profile-follow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  min-height: 58px;
+  padding: 0 24px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff86a8, #f45d8b);
+  border: 4px solid #fff;
+  border-radius: 35px;
+  box-shadow: 0 5px 0 #d94c7b, 0 9px 22px rgba(0, 0, 0, .28);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 900;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.profile-follow-button span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: #f16b91;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.profile-follow-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+/* Elemen hero lama tidak dipakai pada header profil baru. */
+.profile-hero + .main-content {
+  padding-top: 35px;
+}
+
+/* Tombol musik lama tetap ada agar script audio yang sudah dipakai tetap berjalan. */
+#musicButton {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .profile-hero {
+    min-height: 390px;
+    background-position: center center;
+  }
+
+  .profile-hero::before {
+    height: 132px;
+    background-size: 17px 17px, 29px 29px;
+  }
+
+  .profile-hero-top-actions {
+    top: 13px;
+    right: 16px;
+    gap: 9px;
+  }
+
+  .profile-icon-button {
+    width: 49px;
+    height: 49px;
+    border-width: 4px;
+    font-size: 22px;
+  }
+
+  .profile-hero-bottom {
+    min-height: 132px;
+    padding: 17px 16px 20px;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .profile-identity {
+    gap: 11px;
+  }
+
+  .profile-avatar {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+    border-width: 4px;
+    outline-width: 3px;
+  }
+
+  .profile-name-wrap {
+    padding-bottom: 3px;
+  }
+
+  .profile-name-wrap h1 {
+    font-size: clamp(17px, 5vw, 23px);
+  }
+
+  .profile-name-wrap p {
+    font-size: 11px;
+  }
+
+  .profile-follow-button {
+    min-height: 43px;
+    padding: 0 12px;
+    gap: 5px;
+    border-width: 3px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .profile-follow-button span {
+    width: 19px;
+    height: 19px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-hero {
+    min-height: 350px;
+  }
+
+  .profile-avatar {
+    width: 67px;
+    height: 67px;
+    flex-basis: 67px;
+  }
+
+  .profile-identity {
+    gap: 9px;
+  }
+
+  .profile-follow-button {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+}
+
+/* ==================================
+   AURIER STORE HORROR THEME
+================================== */
+
+:root {
+    --blood: #a20e1c;
+    --blood-light: #d51c2c;
+    --dark: #080809;
+    --dark-card: #151518;
+    --text: #eeeeee;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, #26090d, transparent 45%),
+        linear-gradient(135deg, #050505, #151113, #080808);
+    background-attachment: fixed;
+    color: var(--text);
+    transition: background .3s ease, color .3s ease;
+}
+
+/* HEADER */
+
+.profile-hero {
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.98),
+            rgba(15,5,7,.55),
+            rgba(0,0,0,.1)
+        ),
+        url("assets/header-bg.jpg") center / cover no-repeat;
+    box-shadow: 0 15px 40px rgba(0,0,0,.7);
+}
+
+.profile-hero::before {
+    background-color: rgba(5,5,7,.96);
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(180,15,30,.8) 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle,
+            rgba(120,120,120,.3) 1px,
+            transparent 1.5px
+        );
+
+    background-size: 20px 20px, 35px 35px;
+    border-top: 1px solid #531018;
+}
+
+/* MUSIC AND THEME BUTTON */
+
+.profile-icon-button {
+    position: relative;
+    z-index: 20;
+
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 2px solid #a20e1c;
+
+    background: #111113;
+    color: #eeeeee;
+
+    font-size: 27px;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(180,0,20,.5),
+        0 0 25px rgba(0,0,0,.8);
+
+    transition: .3s ease;
+}
+
+.profile-icon-button:hover {
+    background: #400b12;
+    border-color: #e21d30;
+    transform: scale(1.08);
+}
+
+.profile-icon-button.is-playing {
+    color: #ff3548;
+    box-shadow: 0 0 20px rgba(220,20,40,.7);
+}
+
+/* PROFILE */
+
+.profile-avatar {
+    border: 5px solid #8f101c;
+    outline: 3px solid #292326;
+    box-shadow: 0 0 20px rgba(160,0,20,.5);
+}
+
+.profile-name-wrap h1 {
+    color: #ffffff;
+    text-shadow: 0 0 12px #8f101c;
+}
+
+.profile-name-wrap p {
+    color: #aaa;
+}
+
+/* FOLLOW BUTTON */
+
+.profile-follow-button {
+    color: white;
+    background: linear-gradient(135deg, #500810, #a20e1c);
+    border: 3px solid #777;
+    box-shadow: 0 5px 0 #280409;
+}
+
+.profile-follow-button span {
+    color: #a20e1c;
+    background: white;
+}
+
+/* PAYMENT CARDS */
+
+.panel,
+.account-card,
+.qris-card,
+.qris-image-wrapper {
+    background: linear-gradient(145deg, #1b1b1f, #101012);
+    color: #eeeeee;
+    border: 1px solid #382126;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.section-heading h2,
+.qris-information h3,
+.account-info h3,
+.confirm-heading h2 {
+    color: #eeeeee;
+}
+
+input,
+select,
+textarea {
+    background: #101012;
+    color: white;
+    border: 1px solid #49232a;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #888;
+}
+
+.submit-button,
+.download-qris-btn {
+    background: linear-gradient(135deg, #650b16, #b51224);
+    color: white;
+}
+
+.copy-button {
+    background: #361017;
+    color: white;
+}
+
+/* ==================================
+   LIGHT MODE
+================================== */
+
+body.light-mode {
+    background: #e9e7e7;
+    color: #222;
+}
+
+body.light-mode .panel,
+body.light-mode .account-card,
+body.light-mode .qris-card,
+body.light-mode .qris-image-wrapper {
+    background: #ffffff;
+    color: #222;
+    border-color: #ddd;
+}
+
+body.light-mode .section-heading h2,
+body.light-mode .qris-information h3,
+body.light-mode .account-info h3,
+body.light-mode .confirm-heading h2 {
+    color: #222;
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background: #fff;
+    color: #222;
+    border-color: #ccc;
+}
+
+body.light-mode .profile-icon-button {
+    background: #eeeeee;
+    color: #222;
+    border-color: #777;
+}
+
+body.light-mode .profile-hero {
+    filter: brightness(1.1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .profile-icon-button {
+        width: 49px;
+        height: 49px;
+        font-size: 22px;
+    }
+}
