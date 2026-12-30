@@ -2279,3 +2279,23 @@ footer {
   }
 
 }
+
+@media (max-width: 768px) {
+  .hero-visual {
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform: translateY(-10px);
+  }
+
+  .character-card {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center;
+  }
+
+  .character {
+    text-align: center;
+  }
+}
