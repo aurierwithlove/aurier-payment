@@ -1396,3 +1396,84 @@ footer {
     transition: none !important;
   }
 }
+
+/* MUSIC BUTTON */
+.music-button {
+    position: fixed !important;
+    bottom: 22px !important;
+    right: 22px !important;
+    z-index: 99999 !important;
+
+    width: auto !important;
+    height: 42px !important;
+    min-width: unset !important;
+    max-width: unset !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    padding: 0 14px !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border: 1px solid #d5eaff !important;
+    border-radius: 30px !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    text-shadow: none !important;
+
+    color: #102b50 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.music-button::before,
+.music-button::after {
+    display: none !important;
+    content: none !important;
+}
+
+.music-switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: #cbd5e1;
+    transition: 0.3s;
+}
+
+.music-switch::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 2px;
+    left: 2px;
+    border-radius: 50%;
+    background: white;
+    transition: 0.3s;
+}
+
+.music-switch.active {
+    background: #1765ad;
+}
+
+.music-switch.active::before {
+    transform: translateX(15px);
+}
+
+@media (max-width: 600px) {
+    .music-button {
+        bottom: 15px !important;
+        right: 15px !important;
+    }
+}
