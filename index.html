@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b68">
+  <title>Payment Center — AURIER STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="hero">
+    <nav class="nav wrap">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>AURIER <b>STORE</b><small>FAST • TRUSTED • AFFORDABLE</small></span></a>
+      <span class="online"><i></i> PAYMENT CENTER</span>
+    </nav>
+    <section class="hero-content wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">WELCOME TO AURIER STORE</span>
+        <h1>Payment made<br><em>simple & secure.</em></h1>
+        <p>Silakan pilih metode pembayaran yang tersedia. Pastikan data tujuan dan nominal transfer sudah benar.</p>
+        <a class="hero-button" href="#payment">Lihat metode pembayaran <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="receipt"><span class="receipt-icon">✦</span><strong>PAYMENT</strong><small>AURIER STORE</small><div class="receipt-line"></div><div class="receipt-qr"></div><small>SCAN • PAY • DONE</small></div>
+        <span class="float float-a">✓</span><span class="float float-b">Rp</span>
+      </div>
+    </section>
+  </header>
+
+  <main class="wrap main-content">
+    <section class="notice panel">
+      <div class="section-heading"><span class="heading-icon">ⓘ</span><div><span class="kicker">PLEASE READ</span><h2>Payment Notes</h2></div></div>
+      <div class="notice-grid">
+        <article><span class="note-icon">🏪</span><p>Menerima pembayaran melalui metode yang tersedia di bawah.</p></article>
+        <article><span class="note-icon">✓</span><p>Pastikan <b>nomor dan nama</b> tujuan sudah sesuai.</p></article>
+        <article><span class="note-icon">▤</span><p>Sertakan bukti transfer <b>tanpa crop</b>.</p></article>
+        <article><span class="note-icon">!</span><p>Pastikan nominal transfer sesuai instruksi admin.</p></article>
+      </div>
+    </section>
+
+    <section id="payment" class="payment-section">
+      <div class="section-heading"><span class="heading-icon">▦</span><div><span class="kicker">SCAN TO PAY</span><h2>QRIS Payment</h2></div></div>
+      <div class="qris-card panel">
+        <div class="qris-copy"><span class="pill">QR ALL PAYMENT</span><h3>One QR, many ways to pay.</h3><p>Gunakan aplikasi pembayaran yang mendukung QRIS. Periksa nominal sebelum menyelesaikan pembayaran.</p><p class="limit">Batas transaksi QRIS: <b>atur sesuai ketentuan QRIS kamu</b></p></div>
+        <div class="qr-placeholder" id="qrisBox"><div class="qr-symbol">▦</div><b>QRIS AURIER STORE</b><small>Gambar QRIS akan dipasang di sini</small></div>
+      </div>
+    </section>
+
+    <section class="payment-section">
+      <div class="section-heading"><span class="heading-icon">◉</span><div><span class="kicker">TRANSFER PAYMENT</span><h2>E-wallet & Bank</h2></div></div>
+      <div class="account-grid" id="accountList"></div>
+      <p class="helper">Tekan tombol <b>Salin</b> untuk menyalin nomor tujuan pembayaran.</p>
+    </section>
+
+    <section class="confirm panel" id="confirm">
+      <div class="confirm-heading"><div class="mail-icon">✉</div><div><h2>Sudah transfer?</h2><p>KONFIRMASI PEMBAYARAN</p></div></div>
+      <form id="confirmForm">
+        <label for="sender">Nama pengirim</label>
+        <input id="sender" name="sender" type="text" placeholder="Nama sesuai rekening / e-wallet" required>
+        <label for="method">Metode bayar</label>
+        <select id="method" name="method" required><option value="">Pilih metode pembayaran</option></select>
+        <label for="amount">Nominal transfer (Rp)</label>
+        <input id="amount" name="amount" type="number" min="1" placeholder="Contoh: 50000" required>
+        <label for="order">Detail pesanan <span>(opsional)</span></label>
+        <textarea id="order" name="order" rows="3" placeholder="Contoh: 100 diamond MLBB"></textarea>
+        <div class="message-preview"><span>PREVIEW PESAN WHATSAPP</span><p id="previewText">Isi form di atas untuk membuat pesan konfirmasi.</p></div>
+        <button class="submit-button" type="submit">Kirim konfirmasi ke WhatsApp <span>↗</span></button>
+        <small class="form-hint">Setelah WhatsApp terbuka, lampirkan bukti transfer kepada admin.</small>
+      </form>
+    </section>
+    <footer><a class="footer-brand" href="#">✦ AURIER STORE ✦</a><p>Terima kasih sudah bertransaksi bersama kami.</p><small>© <span id="year"></span> AURIER STORE</small></footer>
+  </main>
+  <div class="toast" id="toast" role="status">Nomor berhasil disalin</div>
+  <script src="script.js"></script>
+</body>
+</html>
