@@ -1,71 +1,60 @@
 
 /* =====================================
    AURIER STORE PAYMENT CENTER
-   Configuration
+   CONFIGURATION
 ===================================== */
 
 // NOMOR WHATSAPP ADMIN
 const WHATSAPP_ADMIN = "6289643889077";
 
 // DATA PEMBAYARAN
-// Silakan sesuaikan nomor rekening dan nama pemilik.
-// Isi nomor Bank Jago dan Hana Bank sebelum digunakan.
-
 const PAYMENT_ACCOUNTS = [
   {
     name: "DANA",
     type: "E-Wallet",
     number: "085293623460",
-    owner: "AURIER STORE",
     logo: "assets/logos/dana.webp"
   },
   {
     name: "GoPay",
     type: "E-Wallet",
     number: "089643889077",
-    owner: "AURIER STORE",
     logo: "assets/logos/gopay.webp"
   },
   {
     name: "ShopeePay",
     type: "E-Wallet",
     number: "089643889077",
-    owner: "AURIER STORE",
     logo: "assets/logos/shopeepay.webp"
   },
   {
     name: "OVO",
     type: "E-Wallet",
     number: "089643889077",
-    owner: "AURIER STORE",
     logo: "assets/logos/ovo.webp"
   },
   {
     name: "BCA",
     type: "Bank Transfer",
     number: "1490634483",
-    owner: "AURIER STORE",
     logo: "assets/logos/bca.webp"
   },
   {
     name: "SeaBank",
     type: "Bank Transfer",
     number: "901593593466",
-    owner: "AURIER STORE",
     logo: "assets/logos/seabank.webp"
   },
   {
     name: "Bank Jago",
     type: "Bank Transfer",
     number: "107266410763",
-    owner: "AURIER STORE",
     logo: "assets/logos/jago.webp"
   },
   {
     name: "Line Bank",
     type: "Bank Transfer",
     number: "15729051430",
-    owner: "AURIER STORE",
     logo: "assets/logos/hana.webp"
   }
 ];
@@ -90,40 +79,25 @@ if (accountList && methodSelect) {
     const logo = document.createElement("div");
     logo.className = "account-logo";
 
-    const fallback = document.createElement("span");
-    fallback.textContent = account.symbol;
-    logo.appendChild(fallback);
+    const image = document.createElement("img");
+    image.src = account.logo;
+    image.alt = `Logo ${account.name}`;
+    image.loading = "lazy";
 
-    if (account.logo) {
-
-      const image = document.createElement("img");
-      image.src = account.logo;
-      image.alt = `Logo ${account.name}`;
-      image.loading = "lazy";
-
-      image.onerror = () => {
-        image.remove();
-      };
-
-      logo.appendChild(image);
-
-    }
+    logo.appendChild(image);
 
     // INFORMASI AKUN
     const info = document.createElement("div");
     info.className = "account-info";
-
     const title = document.createElement("h3");
     title.textContent = account.name;
 
     const description = document.createElement("small");
-    description.textContent =
-      `${account.type} · ${account.owner}`;
+    description.textContent = `${account.type} `;
 
     const number = document.createElement("div");
     number.className = "account-number";
-    number.textContent =
-      account.number || "Nomor belum diatur";
+    number.textContent = account.number || "Nomor belum diatur";
 
     info.append(title, description, number);
 
@@ -149,8 +123,7 @@ if (accountList && methodSelect) {
 
         } catch (error) {
 
-          const temporaryInput =
-            document.createElement("textarea");
+          const temporaryInput = document.createElement("textarea");
 
           temporaryInput.value = account.number;
           temporaryInput.style.position = "fixed";
@@ -179,6 +152,7 @@ if (accountList && methodSelect) {
 
     // PILIHAN METODE PEMBAYARAN
     const option = document.createElement("option");
+
     option.value = account.name;
     option.textContent = account.name;
 
@@ -186,7 +160,7 @@ if (accountList && methodSelect) {
 
   });
 
-  // TAMBAHKAN QRIS SEBAGAI PILIHAN
+  // TAMBAHKAN QRIS
   const qrisOption = document.createElement("option");
 
   qrisOption.value = "QRIS";
@@ -228,16 +202,16 @@ function getPaymentMessage() {
   const order =
     orderInput?.value.trim() || "-";
 
-  return `halo admin aurier store, aku sudah transfer ya ♡
+  return `halo admin aurier store, aku sudah transfer yaa
 
-Nama pengirim: ${sender}
-Metode pembayaran: ${method}
-Nominal transfer: Rp${amount}
-Detail pesanan: ${order}
+nama pengirim: ${sender}
+metode pembayaran: ${method}
+nominal transfer: Rp${amount}
+detail pesanan: ${order}
 
-Mohon dicek ya, terima kasih!
+mohon dicek ya, terima kasih!
 
-✦ AURIER STORE ✦`;
+AURIERSTORE`;
 
 }
 
@@ -250,9 +224,11 @@ if (confirmForm && previewText) {
   });
 
   if (methodSelect) {
+
     methodSelect.addEventListener("change", () => {
       previewText.textContent = getPaymentMessage();
     });
+
   }
 
   // KIRIM WHATSAPP
@@ -311,146 +287,186 @@ function showToast(message) {
 
 
 /* =====================================
-   ORIGINAL DREAMY BACKSOUND
-   Web Audio API
+   BACKGROUND MUSIC
+   AUTOPLAY + LOOP
 ===================================== */
 
 const musicToggle = document.getElementById("musicToggle");
-const musicIcon = document.getElementById("musicIcon");
-const musicLabel = document.getElementById("musicLabel");
+const backgroundMusic = document.getElementById("backgroundMusic");
 
-let audioContext = null;
-let masterGain = null;
 let musicPlaying = false;
-let musicTimer = null;
-let noteIndex = 0;
+let musicManuallyPaused = false;
 
+if (backgroundMusic) {
 
-// MELODI ORIGINAL DREAMY
-const melody = [
-  523.25, 659.25, 783.99, 659.25,
-  587.33, 698.46, 880.00, 698.46,
-  523.25, 659.25, 783.99, 1046.50,
-  880.00, 783.99, 659.25, 587.33
-];
+  backgroundMusic.volume = 0.5;
+  backgroundMusic.loop = true;
 
+  // UPDATE TOMBOL MUSIK
+  function updateMusicButton() {
 
-function initializeAudio() {
+    if (!musicToggle) return;
 
-  const AudioEngine =
-    window.AudioContext || window.webkitAudioContext;
+    musicToggle.textContent = musicPlaying ? "♪" : "♫";
 
-  if (!AudioEngine) {
-    throw new Error("Audio tidak didukung browser.");
-  }
+    musicToggle.title = musicPlaying
+      ? "Matikan musik"
+      : "Putar musik";
 
-  if (!audioContext) {
-
-    audioContext = new AudioEngine();
-
-    masterGain = audioContext.createGain();
-    masterGain.gain.value = 0.45;
-
-    masterGain.connect(audioContext.destination);
+    musicToggle.classList.toggle("playing", musicPlaying);
 
   }
 
-}
 
+  // PUTAR MUSIK
+  async function startBackgroundMusic() {
 
-function playNote(frequency, duration = 0.7) {
+    try {
 
-  if (!audioContext || !musicPlaying) return;
+      await backgroundMusic.play();
 
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
+    } catch (error) {
 
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-
-  const now = audioContext.currentTime;
-
-  gain.gain.setValueAtTime(0.0001, now);
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.035,
-    now + 0.08
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    now + duration
-  );
-
-  oscillator.connect(gain);
-  gain.connect(masterGain);
-
-  oscillator.start(now);
-  oscillator.stop(now + duration);
-
-}
-
-
-function playMelody() {
-
-  if (!musicPlaying) return;
-
-  playNote(melody[noteIndex], 0.7);
-
-  noteIndex = (noteIndex + 1) % melody.length;
-
-  musicTimer = setTimeout(playMelody, 450);
-
-}
-
-
-async function toggleMusic() {
-
-  try {
-
-    if (!audioContext) {
-      initializeAudio();
-    }
-
-    if (musicPlaying) {
-
-      musicPlaying = false;
-
-      clearTimeout(musicTimer);
-
-      musicIcon.textContent = "♫";
-      musicLabel.textContent = "PLAY MUSIC";
-
-      musicToggle.classList.remove("playing");
-
-      return;
+      console.log("Autoplay musik diblokir browser:", error);
 
     }
 
-    await audioContext.resume();
+  }
+
+
+  // STATUS MUSIK
+  backgroundMusic.addEventListener("play", () => {
 
     musicPlaying = true;
-    noteIndex = 0;
+    musicManuallyPaused = false;
 
-    musicIcon.textContent = "♪";
-    musicLabel.textContent = "MUSIC ON";
+    updateMusicButton();
 
-    musicToggle.classList.add("playing");
+  });
 
-    playMelody();
 
-  } catch (error) {
+  backgroundMusic.addEventListener("pause", () => {
 
-    console.error(error);
-    showToast("Audio tidak dapat diputar.");
+    musicPlaying = false;
+
+    updateMusicButton();
+
+  });
+
+
+  backgroundMusic.addEventListener("error", () => {
+
+    console.error("Gagal memuat assets/exile.mp3");
+
+  });
+
+
+  // TOMBOL ON / OFF MUSIK
+  if (musicToggle) {
+
+    musicToggle.addEventListener("click", () => {
+
+      if (backgroundMusic.paused) {
+
+        musicManuallyPaused = false;
+        startBackgroundMusic();
+
+      } else {
+
+        musicManuallyPaused = true;
+        backgroundMusic.pause();
+
+      }
+
+    });
 
   }
+
+
+  // COBA AUTOPLAY LANGSUNG
+  updateMusicButton();
+
+  startBackgroundMusic();
+
+
+  // COBA KEMBALI KETIKA PENGUNJUNG
+  // KEMBALI KE TAB WEBSITE
+  document.addEventListener("visibilitychange", () => {
+
+    if (
+      !document.hidden &&
+      backgroundMusic.paused &&
+      !musicManuallyPaused
+    ) {
+
+      startBackgroundMusic();
+
+    }
+
+  });
 
 }
 
 
-if (musicToggle) {
-  musicToggle.addEventListener("click", toggleMusic);
+/* =====================================
+   DARK / LIGHT MODE
+===================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+// AMBIL TEMA YANG TERSIMPAN
+const savedTheme = localStorage.getItem("aurierTheme");
+
+// TERAPKAN TEMA SAAT HALAMAN DIBUKA
+if (savedTheme === "light") {
+
+  document.body.classList.add("light-mode");
+
+} else {
+
+  document.body.classList.remove("light-mode");
+
+}
+
+
+// UPDATE IKON TEMA
+function updateThemeButton() {
+
+  if (!themeToggle) return;
+
+  const isLightMode =
+    document.body.classList.contains("light-mode");
+
+  themeToggle.textContent = isLightMode ? "☀" : "☾";
+
+  themeToggle.title = isLightMode
+    ? "Aktifkan dark mode"
+    : "Aktifkan light mode";
+
+}
+
+
+// EVENT TOMBOL TEMA
+if (themeToggle) {
+
+  updateThemeButton();
+
+  themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-mode");
+
+    const isLightMode =
+      document.body.classList.contains("light-mode");
+
+    localStorage.setItem(
+      "aurierTheme",
+      isLightMode ? "light" : "dark"
+    );
+
+    updateThemeButton();
+
+  });
+
 }
 
 
@@ -460,6 +476,7 @@ if (musicToggle) {
 
 const prefersReducedMotion =
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 
 function createSparkle() {
 
@@ -494,32 +511,12 @@ function createSparkle() {
 }
 
 
+// JALANKAN ANIMASI
 if (!prefersReducedMotion) {
+
   setInterval(createSparkle, 1100);
+
 }
-
-
-/* =====================================
-   VISIBILITY CONTROL
-===================================== */
-
-// MUSIK BERHENTI KETIKA PENGUNJUNG PINDAH TAB
-document.addEventListener("visibilitychange", () => {
-
-  if (document.hidden && musicPlaying) {
-
-    musicPlaying = false;
-
-    clearTimeout(musicTimer);
-
-    if (musicIcon) musicIcon.textContent = "♫";
-    if (musicLabel) musicLabel.textContent = "PLAY MUSIC";
-
-    musicToggle?.classList.remove("playing");
-
-  }
-
-});
 
 
 /* =====================================
@@ -529,5 +526,7 @@ document.addEventListener("visibilitychange", () => {
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
+
   yearElement.textContent = new Date().getFullYear();
+
 }
