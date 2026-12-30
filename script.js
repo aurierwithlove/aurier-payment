@@ -221,13 +221,17 @@ AURIERSTORE`;
 if (confirmForm && previewText) {
 
     confirmForm.addEventListener("input", () => {
+
         previewText.textContent = getPaymentMessage();
+
     });
 
     if (methodSelect) {
 
         methodSelect.addEventListener("change", () => {
+
             previewText.textContent = getPaymentMessage();
+
         });
 
     }
@@ -281,7 +285,9 @@ function showToast(message) {
     clearTimeout(toastTimeout);
 
     toastTimeout = setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, 2200);
 
 }
@@ -289,7 +295,7 @@ function showToast(message) {
 
 /* =====================================
    BACKGROUND MUSIC
-   AUTO PLAY + LOOP + TOGGLE
+   AUTO PLAY + AUTO PAUSE + LOOP
 ===================================== */
 
 const musicToggle = document.getElementById("musicToggle");
@@ -297,6 +303,7 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 
 let musicPlaying = false;
 let musicManuallyPaused = false;
+let musicWasPlayingBeforeHidden = false;
 
 if (backgroundMusic) {
 
@@ -336,7 +343,7 @@ if (backgroundMusic) {
         } catch (error) {
 
             console.log(
-                "Autoplay musik diblokir browser:",
+                "Autoplay diblokir browser:",
                 error.name
             );
 
@@ -371,11 +378,15 @@ if (backgroundMusic) {
             if (backgroundMusic.paused) {
 
                 musicManuallyPaused = false;
+                musicWasPlayingBeforeHidden = false;
+
                 await startBackgroundMusic();
 
             } else {
 
                 musicManuallyPaused = true;
+                musicWasPlayingBeforeHidden = false;
+
                 backgroundMusic.pause();
 
             }
@@ -385,36 +396,90 @@ if (backgroundMusic) {
     }
 
 
-    // COBA AUTOPLAY SAAT HALAMAN DIBUKA
+    // AUTOPLAY SAAT WEBSITE DIBUKA
     updateMusicButton();
     startBackgroundMusic();
 
 
-    // COBA PUTAR SETELAH INTERAKSI PERTAMA
-    function retryMusic() {
+    // PAUSE KETIKA WEBSITE DITINGGALKAN
+    function handlePageVisibility() {
 
-        if (
-            backgroundMusic.paused &&
-            !musicManuallyPaused
-        ) {
+        if (document.hidden) {
 
-            startBackgroundMusic();
+            musicWasPlayingBeforeHidden = !backgroundMusic.paused;
+
+            if (musicWasPlayingBeforeHidden) {
+
+                backgroundMusic.pause();
+
+            }
+
+        } else {
+
+            if (
+                musicWasPlayingBeforeHidden &&
+                !musicManuallyPaused
+            ) {
+
+                musicWasPlayingBeforeHidden = false;
+                startBackgroundMusic();
+
+            }
 
         }
 
     }
 
-    document.addEventListener("pointerdown", retryMusic);
-    document.addEventListener("keydown", retryMusic);
+
+    document.addEventListener(
+        "visibilitychange",
+        handlePageVisibility
+    );
 
 
-    // COBA PUTAR KEMBALI SAAT PENGUNJUNG KEMBALI KE TAB
-    document.addEventListener("visibilitychange", () => {
+    // PAUSE KETIKA BROWSER KEHILANGAN FOKUS
+    window.addEventListener("blur", () => {
+
+        if (!document.hidden) {
+
+            musicWasPlayingBeforeHidden = !backgroundMusic.paused;
+
+            if (musicWasPlayingBeforeHidden) {
+
+                backgroundMusic.pause();
+
+            }
+
+        }
+
+    });
+
+
+    // PUTAR KEMBALI KETIKA BROWSER AKTIF
+    window.addEventListener("focus", () => {
 
         if (
+            musicWasPlayingBeforeHidden &&
+            !document.hidden &&
+            !musicManuallyPaused
+        ) {
+
+            musicWasPlayingBeforeHidden = false;
+            startBackgroundMusic();
+
+        }
+
+    });
+
+
+    // COBA PUTAR SETELAH INTERAKSI PERTAMA
+    document.addEventListener("pointerdown", () => {
+
+        if (
+            !musicManuallyPaused &&
             !document.hidden &&
             backgroundMusic.paused &&
-            !musicManuallyPaused
+            !musicWasPlayingBeforeHidden
         ) {
 
             startBackgroundMusic();
@@ -533,7 +598,9 @@ function createSparkle() {
     document.body.appendChild(sparkle);
 
     setTimeout(() => {
+
         sparkle.remove();
+
     }, 8000);
 
 }
