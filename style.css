@@ -2788,3 +2788,18 @@ body.light-mode .profile-hero {
         font-size: 22px;
     }
 }
+
+/* ANIMASI AVATAR BERPUTAR */
+.avatar {
+  animation: avatarRotate 5s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes avatarRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
